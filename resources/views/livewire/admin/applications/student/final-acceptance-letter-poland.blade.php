@@ -481,7 +481,16 @@
                             'BSMU-' . $student->id . '-' . now()->format('Ymd');
                         $barcodeBase64 = '';
                         try {
-                            $barcodePng = new \Picqer\Barcode\BarcodeGeneratorPNG()->getBarcode(
+                            // $barcodePng = new \Picqer\Barcode\BarcodeGeneratorPNG()->getBarcode(
+                            //     $barcodeCode,
+                            //     \Picqer\Barcode\BarcodeGenerator::TYPE_CODE_128,
+                            //     1,
+                            //     22,
+                            //     [26, 39, 68],
+                            // );
+                            $barcodeGenerator = new \Picqer\Barcode\BarcodeGeneratorPNG();
+
+                            $barcodePng = $barcodeGenerator->getBarcode(
                                 $barcodeCode,
                                 \Picqer\Barcode\BarcodeGenerator::TYPE_CODE_128,
                                 1,
