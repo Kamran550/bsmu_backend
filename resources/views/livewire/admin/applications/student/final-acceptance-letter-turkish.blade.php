@@ -352,7 +352,7 @@
                 </div>
                 <div class="info-row">
                     <div class="info-label">Kayıt Tarihi</div>
-                    <div class="info-value">{{ now()->format('d/m/Y') }}</div>
+                    <div class="info-value"> {{ ($student->registered_at ?? now())->format('d/m/Y') }}</div>
                 </div>
             </div>
         </div>

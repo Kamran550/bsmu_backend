@@ -64,6 +64,7 @@ class Show extends Component
     public function sendDiploma(): void
     {
         try {
+
             Log::info('=== sendDiploma metodu çağırıldı ===');
             Log::info('Student ID: ' . $this->student->id);
             Log::info('Student Email: ' . ($this->student->email ?? 'YOXDUR'));

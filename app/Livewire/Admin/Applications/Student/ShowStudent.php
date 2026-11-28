@@ -86,8 +86,6 @@ class ShowStudent extends Component
     public function sendScholarshipAcceptanceLetter()
     {
         try {
-            ini_set('memory_limit', '512M');
-
             Log::info('=== sendScholarshipAcceptanceLetter metodu çağırıldı ===');
             Log::info('Student ID: ' . $this->student->id);
             Log::info('Student Email: ' . ($this->student->email ?? 'YOXDUR'));
@@ -265,7 +263,7 @@ class ShowStudent extends Component
     }
 
 
-       public function sendFinalAcceptanceLetterPoland()
+    public function sendFinalAcceptanceLetterPoland()
     {
         try {
             Log::info('=== sendFinalAcceptanceLetterPoland metodu çağırıldı ===');
@@ -284,6 +282,28 @@ class ShowStudent extends Component
             }
 
             $this->student->load('application.program.degree.translations', 'application.program.translations', 'application.program.faculty.translations');
+
+            // Generate diploma text in EN and TR
+            $program = $this->student->application->program;
+            $degree = $program?->degree;
+            $faculty = $program?->faculty;
+
+            $programNameEn = $program?->getName('EN') ?: ($program?->name ?? '');
+            $programNameTr = $program?->getName('TR') ?: ($program?->name ?? '');
+            $degreeNameEn = $degree?->getName('EN') ?: ($degree?->name ?? '');
+            $degreeNameTr = $degree?->getName('TR') ?: ($degree?->name ?? '');
+            $facultyNameEn = $faculty?->getName('EN') ?: $faculty?->name;
+            $facultyNameTr = $faculty?->getName('TR') ?: $faculty?->name;
+
+            $diplomaText = $this->generateDiplomaText($degree, $programNameEn, $programNameTr, $degreeNameEn, $degreeNameTr, $facultyNameEn, $facultyNameTr);
+
+            // Save registration date and diploma text to student application
+            $this->student->update([
+                'registered_at' => $this->student->registered_at ?? now(),
+                'diploma_text' => $diplomaText,
+            ]);
+
+            Log::info('Diploma text saved', ['diploma_text' => $diplomaText]);
 
             $user = User::where('email', $this->student->email)->first();
             $plainPassword = null;
@@ -349,7 +369,6 @@ class ShowStudent extends Component
     public function sendFinalAcceptanceLetter()
     {
         try {
-
             Log::info('=== sendFinalAcceptanceLetter metodu çağırıldı ===');
             Log::info('Student ID: ' . $this->student->id);
             Log::info('Student Email: ' . ($this->student->email ?? 'YOXDUR'));
@@ -387,6 +406,7 @@ class ShowStudent extends Component
 
             // Save diploma text to student application
             $this->student->update([
+                'registered_at' => $this->student->registered_at ?? now(),
                 'diploma_text' => $diplomaText,
             ]);
 
@@ -472,7 +492,6 @@ class ShowStudent extends Component
     public function sendFinalAcceptanceLetterTurkish()
     {
         try {
-
             Log::info('=== sendFinalAcceptanceLetterTurkish metodu çağırıldı ===');
             Log::info('Student ID: ' . $this->student->id);
             Log::info('Student Email: ' . ($this->student->email ?? 'YOXDUR'));
@@ -508,6 +527,7 @@ class ShowStudent extends Component
 
             // Save diploma text to student application
             $this->student->update([
+                'registered_at' => $this->student->registered_at ?? now(),
                 'diploma_text' => $diplomaText,
             ]);
 
@@ -592,7 +612,7 @@ class ShowStudent extends Component
         }
     }
 
-        private function resolveDegreeType(?Degree $degree): ?DegreeTypeEnum
+    private function resolveDegreeType(?Degree $degree): ?DegreeTypeEnum
     {
         $degreeNameEn = $degree?->getName('EN') ?: $degree?->name;
         if (!$degreeNameEn) {

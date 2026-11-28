@@ -33,7 +33,7 @@ class StudentApplication extends Model
         'bachelor_transcript_path',
         'master_diploma_path',
         'master_transcript_path',
-        
+
         'student_number',
         'graduation_year',
         'passport_number',
@@ -43,6 +43,8 @@ class StudentApplication extends Model
         'diploma_text',
         'current_university',
         'current_course',
+        'registered_at',
+
 
     ];
 
@@ -54,6 +56,8 @@ class StudentApplication extends Model
     protected $casts = [
         'date_of_birth' => 'date',
         'diploma_text' => 'array',
+        'registered_at' => 'date',
+
     ];
 
     /**

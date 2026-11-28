@@ -110,16 +110,24 @@
                                 <div class="text-sm text-gray-900">{{ $student->phone ?? '-' }}</div>
                             </td>
 
-                            <!-- Created At -->
+                            <!-- Registration Date (ilk sertifikat göndərilən tarix) -->
+                            @php
+                                $registeredAt = $student->applications->sortByDesc('created_at')->first()?->studentApplication?->registered_at;
+                            @endphp
                             <td class="px-6 py-4 whitespace-nowrap">
-                                <div class="text-sm text-gray-900">
-                                    {{ $student->created_at->format('d.m.Y') }}
-                                </div>
-                                <div class="text-xs text-gray-500">
-                                    {{ $student->created_at->format('H:i') }}
-                                </div>
+                                @if ($registeredAt)
+                                    <div class="text-sm text-gray-900">
+                                        {{ $registeredAt->format('d.m.Y') }}
+                                    </div>
+                                @else
+                                    <div class="text-sm text-gray-900">
+                                        {{ $student->created_at->format('d.m.Y') }}
+                                    </div>
+                                    <div class="text-xs text-amber-600" title="Registration date is not set; showing account creation date">
+                                        Not set
+                                    </div>
+                                @endif
                             </td>
-
                             <!-- Actions -->
                             <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                                 <a href="{{ route('admin.students.show', $student) }}"
