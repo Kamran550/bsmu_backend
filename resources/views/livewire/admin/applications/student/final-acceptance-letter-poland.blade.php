@@ -419,9 +419,22 @@
         $educationTypeEn = 'Full time';
         $educationTypePl = 'Tam zamanlı öğrenim';
 
-        $classYear = $student->current_course ?? 1;
-        $classEn = "Lesson stage ({$classYear}st year)";
-        $classPl = "Ders Aşaması ({$classYear}. öğrenim yılı)";
+        $classYear = $student->academicCourse();
+
+        if ($student->isGraduated()) {
+            $classEn = 'Graduated';
+            $classPl = 'Mezun';
+        } else {
+            $classOrdinal = match (true) {
+                in_array($classYear % 100, [11, 12, 13], true) => $classYear . 'th',
+                $classYear % 10 === 1 => $classYear . 'st',
+                $classYear % 10 === 2 => $classYear . 'nd',
+                $classYear % 10 === 3 => $classYear . 'rd',
+                default => $classYear . 'th',
+            };
+            $classEn = "Lesson stage ({$classOrdinal} year)";
+            $classPl = "Ders Aşaması ({$classYear}. öğrenim yılı)";
+        }
 
         $scholarshipStatus = $student->scholarship_status ?? '75%';
         $scholarshipEn = "{$scholarshipStatus} Scholarship";
@@ -437,8 +450,14 @@
             $scholarshipPl = $scholarshipStatus . ' Burs';
         }
 
-        $startYear = $student->graduation_year ?? now()->year;
-        $endYear = $startYear + 1;
+        $graduationAcademicYear = $student->graduationAcademicYear();
+
+        if ($graduationAcademicYear) {
+            [$startYear, $endYear] = explode('-', $graduationAcademicYear);
+        } else {
+            $startYear = $student->graduation_year ?? now()->year;
+            $endYear = $startYear + 1;
+        }
         $academicYearEn = "{$startYear}-{$endYear} academic year";
         $academicYearPl = "Akademik yıl {$startYear}-{$endYear}";
     @endphp

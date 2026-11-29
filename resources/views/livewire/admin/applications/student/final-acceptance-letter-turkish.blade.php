@@ -348,7 +348,7 @@
 
                 <div class="info-row">
                     <div class="info-label">Sınıf</div>
-                    <div class="info-value">DERS AŞAMASI ({{ $student->current_course ?? 1 }} SINIF)</div>
+                    <div class="info-value">{{ $student->academicCourseLabel('TR') }}</div>
                 </div>
                 <div class="info-row">
                     <div class="info-label">Kayıt Tarihi</div>
@@ -415,11 +415,7 @@
         </div>
         <div class="footer-note">
             * İlgilisinin
-            @php
-                $startYear = $student->graduation_year;
-                $endYear = $student->graduation_year + 1;
-            @endphp
-            {{ $startYear }}-{{ $endYear }} akademik yılında mezuniyet aşamasına gelmesi beklenmektedir
+            {{ $student->graduationAcademicYear() ?? 'N/A' }} akademik yılında mezuniyet aşamasına gelmesi beklenmektedir
         </div>
         <div class="footer-note">
             * İşbu belge ilgilisinin talebine binaen tanzim edilmiştir.

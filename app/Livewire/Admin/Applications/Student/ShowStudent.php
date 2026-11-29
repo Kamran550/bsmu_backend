@@ -298,9 +298,22 @@ class ShowStudent extends Component
             $diplomaText = $this->generateDiplomaText($degree, $programNameEn, $programNameTr, $degreeNameEn, $degreeNameTr, $facultyNameEn, $facultyNameTr);
 
             // Save registration date and diploma text to student application
+            // registered_at, current_course və course_start_date yalnız ilk sertifikat göndərişində təyin olunur, sonra dəyişmir
+            $registeredAt = $this->student->registered_at ?? now();
+            $currentCourse = $this->student->current_course ?? 1;
+            $courseStartDate = $this->student->course_start_date
+                ?? StudentApplication::resolveCourseStartDate($registeredAt);
+            $duration = (int) ($degree?->duration ?? 0);
+
             $this->student->update([
-                'registered_at' => $this->student->registered_at ?? now(),
+                'registered_at' => $registeredAt,
                 'diploma_text' => $diplomaText,
+                'current_course' => $currentCourse,
+                'course_start_date' => $courseStartDate,
+                // Təxmini dəyəri (müraciət anı) faktiki dönəmə görə dəqiqləşdiririk
+                'graduation_year' => $duration > 0
+                    ? StudentApplication::calculateGraduationYear($courseStartDate, (int) $currentCourse, $duration)
+                    : $this->student->graduation_year,
             ]);
 
             Log::info('Diploma text saved', ['diploma_text' => $diplomaText]);
@@ -405,9 +418,22 @@ class ShowStudent extends Component
 
 
             // Save diploma text to student application
+            // registered_at, current_course və course_start_date yalnız ilk sertifikat göndərişində təyin olunur, sonra dəyişmir
+            $registeredAt = $this->student->registered_at ?? now();
+            $currentCourse = $this->student->current_course ?? 1;
+            $courseStartDate = $this->student->course_start_date
+                ?? StudentApplication::resolveCourseStartDate($registeredAt);
+            $duration = (int) ($degree?->duration ?? 0);
+
             $this->student->update([
-                'registered_at' => $this->student->registered_at ?? now(),
+                'registered_at' => $registeredAt,
                 'diploma_text' => $diplomaText,
+                'current_course' => $currentCourse,
+                'course_start_date' => $courseStartDate,
+                // Təxmini dəyəri (müraciət anı) faktiki dönəmə görə dəqiqləşdiririk
+                'graduation_year' => $duration > 0
+                    ? StudentApplication::calculateGraduationYear($courseStartDate, (int) $currentCourse, $duration)
+                    : $this->student->graduation_year,
             ]);
 
             Log::info('Diploma text saved', ['diploma_text' => $diplomaText]);
@@ -526,9 +552,22 @@ class ShowStudent extends Component
 
 
             // Save diploma text to student application
+            // registered_at, current_course və course_start_date yalnız ilk sertifikat göndərişində təyin olunur, sonra dəyişmir
+            $registeredAt = $this->student->registered_at ?? now();
+            $currentCourse = $this->student->current_course ?? 1;
+            $courseStartDate = $this->student->course_start_date
+                ?? StudentApplication::resolveCourseStartDate($registeredAt);
+            $duration = (int) ($degree?->duration ?? 0);
+
             $this->student->update([
-                'registered_at' => $this->student->registered_at ?? now(),
+                'registered_at' => $registeredAt,
                 'diploma_text' => $diplomaText,
+                'current_course' => $currentCourse,
+                'course_start_date' => $courseStartDate,
+                // Təxmini dəyəri (müraciət anı) faktiki dönəmə görə dəqiqləşdiririk
+                'graduation_year' => $duration > 0
+                    ? StudentApplication::calculateGraduationYear($courseStartDate, (int) $currentCourse, $duration)
+                    : $this->student->graduation_year,
             ]);
 
             Log::info('Diploma text saved', ['diploma_text' => $diplomaText]);

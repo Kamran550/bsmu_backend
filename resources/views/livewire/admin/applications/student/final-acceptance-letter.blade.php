@@ -348,7 +348,7 @@
                 </div>
                 <div class="info-row">
                     <div class="info-label">Class</div>
-                    <div class="info-value">Freshman ({{ $student->current_course ?? 1 }} Grade)</div>
+                    <div class="info-value">{{ $student->academicCourseLabel('EN') }}</div>
                 </div>
                 <div class="info-row">
                     <div class="info-label">Date of Registration</div>
@@ -413,11 +413,7 @@
         </div>
         <div class="footer-note">
             * It is expected that the person will reach the graduation stage in the
-            @php
-                $startYear = $student->graduation_year;
-                $endYear = $student->graduation_year + 1;
-            @endphp
-            {{ $startYear }}-{{ $endYear }} academic year.
+            {{ $student->graduationAcademicYear() ?? 'N/A' }} academic year.
         </div>
         <div class="footer-note">
             * This document has been prepared upon the request of the person concerned.
